@@ -1,0 +1,28 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: cinema-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: cinema
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # при першому запуску автоматично виконуються 01_schema.sql і 02_seed.sql
+      - ./lab-2:/docker-entrypoint-initdb.d:ro
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: cinema-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: root@kpi.edu
+      PGADMIN_DEFAULT_PASSWORD: password123
+    ports:
+      - "8080:80"
+    depends_on:
+      - postgres
+
+volumes:
+  pgdata:
