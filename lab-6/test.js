@@ -2,6 +2,9 @@
 // Автор: Даша
 // Запуск (з папки lab-6): node test.js
 
+// Читаємо DATABASE_URL з файлу .env (якщо встановлено пакет dotenv)
+try { require('dotenv').config(); } catch (e) { /* Prisma прочитає .env сама */ }
+
 const { PrismaClient } = require('@prisma/client');
 const prisma = new PrismaClient();
 

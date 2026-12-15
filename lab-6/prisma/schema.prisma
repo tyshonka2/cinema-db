@@ -1,6 +1,5 @@
 generator client {
-  provider = "prisma-client"
-  output   = "../generated/prisma"
+  provider = "prisma-client-js"
 }
 
 datasource db {
@@ -66,6 +65,7 @@ model movies {
   deleted_at   DateTime?      @db.Timestamp(6)
   movie_genres movie_genres[]
   screenings   screenings[]
+  trailers     trailers[]
 }
 
 /// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
@@ -117,4 +117,13 @@ model tickets {
   seats        seats      @relation(fields: [seat_id], references: [seat_id], onDelete: NoAction, onUpdate: NoAction)
 
   @@unique([screening_id, seat_id], map: "uq_seat_per_screening")
+}
+
+model trailers {
+  trailer_id   Int      @id @default(autoincrement())
+  movie_id     Int
+  url          String   @db.VarChar(300)
+  duration_sec Int
+  created_at   DateTime @default(now()) @db.Timestamp(6)
+  movies       movies   @relation(fields: [movie_id], references: [movie_id], onDelete: Cascade)
 }
