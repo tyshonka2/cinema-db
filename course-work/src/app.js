@@ -12,9 +12,9 @@ app.use('/movies', require('./routes/movies'));
 app.use('/screenings', require('./routes/screenings'));
 app.use('/analytics', require('./routes/analytics'));
 
-// Частина Лізи: клієнти і продажі (див. LIZA_TASKS.md). Розкоментувати, коли файли будуть створені:
-// app.use('/', require('./routes/sales'));
-// app.use('/analytics', require('./routes/salesAnalytics'));
+// Частина Лізи: клієнти і продажі  
+app.use('/', require('./routes/sales'));
+app.use('/analytics', require('./routes/salesAnalytics'));
 
 app.use((req, res) => {
   res.status(404).json({ error: `Маршрут ${req.method} ${req.path} не знайдено` });
